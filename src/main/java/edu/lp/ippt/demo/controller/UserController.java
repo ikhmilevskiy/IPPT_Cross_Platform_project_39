@@ -40,14 +40,14 @@ public class UserController {
 		return userService.getUser(id);
 	}
 	
-	@RequestMapping(value = "/users", method = RequestMethod.POST)
+	@RequestMapping(value = "/users", method = RequestMethod.GET)
 	public void createUser(@RequestBody User user) {
 		userService.createUser(user);
 		
 		//return new user id / or user object
 	}
 	
-	@RequestMapping(value = "/users", method = RequestMethod.PUT)
+	@RequestMapping(value = "/users", method = RequestMethod.GET)
 	public void updateUser(@RequestBody User user) {
 		//validate input 
 		//check if existing user
@@ -57,7 +57,7 @@ public class UserController {
 		//send success/error response
 	}
 	
-	@RequestMapping(value = "/users/{id}", method = RequestMethod.DELETE)
+	@RequestMapping(value = "/users/{id}", method = RequestMethod.GET)
 	public void deleteUser(@PathVariable Integer id) {
 		//validate input 
 		userService.deleteUser(id);
