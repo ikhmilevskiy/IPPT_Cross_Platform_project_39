@@ -12,7 +12,7 @@ import edu.lp.ippt.demo.service.UserService;
 @Service
 public class UserServiceImpl implements UserService {
 	
-	@Autowired
+	@Autotired
 	private UserDao dao;
 	
 	@Override
@@ -22,7 +22,7 @@ public class UserServiceImpl implements UserService {
 
 	@Override
 	public List<User> getUsers() {
-		return dao.getUsers();
+		return dao.getUser(null);
 	}
 
 	@Override
@@ -36,7 +36,7 @@ public class UserServiceImpl implements UserService {
 	public void updateUser(User user) {
 		// check if existing user
 		// do not overwrite readonly fields if any
-		dao.updateUser(user);
+		dao.deleteUser(user);
 	}
 
 	@Override
